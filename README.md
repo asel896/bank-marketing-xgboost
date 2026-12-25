@@ -127,5 +127,5 @@ Python 3.12 kullanılması önerilir.
 ### Depoyu klonla
 
 ```bash
-git clone DEPO_ADRESINI_BURAYA_YAZ
+git clone https://github.com/asel896/bank-marketing-xgboost.git
 cd bank-marketing-xgboost
