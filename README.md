@@ -4,7 +4,7 @@
 
 ### XGBoost ile vadeli mevduat aboneliği tahmini
 
-Veri madenciliği dersi kapsamında geliştirilen bu projede, banka kampanyası verileri incelenir, sınıflandırma modelleri karşılaştırılır ve müşteri profili üzerinden tahmin yapılabilen iki dilli bir web arayüzü sunulur.
+Veri madenciliği dersi kapsamında geliştirilen bu projede banka kampanyası verileri incelenir, sınıflandırma modelleri karşılaştırılır ve müşteri profili üzerinden tahmin alınabilen iki dilli bir web arayüzü sunulur.
 
 <br>
 
@@ -20,9 +20,9 @@ Veri madenciliği dersi kapsamında geliştirilen bu projede, banka kampanyası 
 
 ## 📌 Proje hakkında
 
-Bir bankanın telefonla yürüttüğü pazarlama kampanyasında müşterilerin vadeli mevduat açıp açmayacağını tahmin etmek, bu projenin temel problemidir.
+Bu projede bir bankanın telefonla yürüttüğü pazarlama kampanyasında müşterilerin vadeli mevduat açıp açmayacağı tahmin edilir.
 
-Proje boyunca veri keşfi, kategorik değişkenlerin dönüştürülmesi, sınıf dengesizliğinin incelenmesi ve sınıflandırma modellerinin değerlendirilmesi yapılmıştır. Ayrıca kullanıcıların müşteri bilgilerini seçerek tahmin alabileceği Türkçe ve İngilizce bir arayüz hazırlanmıştır.
+Çalışmada veri keşfi, kategorik değişkenlerin dönüştürülmesi, sınıf dengesizliğinin incelenmesi ve sınıflandırma modellerinin değerlendirilmesi yapılmıştır. Ayrıca müşteri bilgilerini seçerek tahmin alınabilen Türkçe ve İngilizce bir web arayüzü hazırlanmıştır.
 
 ## 🖥️ Uygulama arayüzü
 
@@ -30,9 +30,15 @@ Proje boyunca veri keşfi, kategorik değişkenlerin dönüştürülmesi, sını
 |---|---|
 | ![Türkçe uygulama ekranı](images/app-tr.png) | ![English application screen](images/app-en.png) |
 
-Arayüzde kullanıcı müşteri ve kampanya özelliklerini seçer. XGBoost modeli vadeli mevduat açma olasılığını ve eşik değerine göre sınıf tahminini gösterir.
+Arayüzde kullanıcı müşteri ve kampanya özelliklerini seçer. XGBoost modeli vadeli mevduat açma olasılığını ve tahmin sınıfını gösterir.
 
-## 🎯 Amaçlar
+### Tahmin formu
+
+| Türkçe tahmin formu | English prediction form |
+|---|---|
+| ![Türkçe müşteri tahmin formu](images/form-tr.png) | ![English customer prediction form](images/form-en.png) |
+
+## 🎯 Projenin amaçları
 
 - Banka pazarlama verisini incelemek ve temel özelliklerini anlamak
 - Kategorik değişkenleri makine öğrenmesi modellerine uygun hâle getirmek
@@ -42,13 +48,13 @@ Arayüzde kullanıcı müşteri ve kampanya özelliklerini seçer. XGBoost model
 
 ## 📊 Veri seti
 
-UCI Bank Marketing veri seti, bir Portekiz bankasının telefonla yürüttüğü doğrudan pazarlama kampanyalarıyla ilgilidir. Hedef değişken, müşterinin vadeli mevduat açıp açmadığını gösteren `y` sütunudur.
+UCI Bank Marketing veri seti, bir Portekiz bankasının telefonla yürüttüğü doğrudan pazarlama kampanyalarıyla ilgilidir. Hedef değişken `y`, müşterinin vadeli mevduat açıp açmadığını gösterir.
 
-- **Kayıt sayısı** 41.188
-- **Toplam sütun sayısı** 21
-- **Hedef sütunu** `y`
-- **Hedef sınıfları** `yes` ve `no`
-- **Eksik hücre sayısı** 0
+- **Kayıt sayısı:** 41.188
+- **Toplam sütun sayısı:** 21
+- **Hedef sütunu:** `y`
+- **Hedef sınıfları:** `yes` ve `no`
+- **Eksik hücre sayısı:** 0
 
 | Hedef sınıfı | Kayıt sayısı | Oran |
 |---|---:|---:|
@@ -57,7 +63,7 @@ UCI Bank Marketing veri seti, bir Portekiz bankasının telefonla yürüttüğü
 
 Veri setindeki sınıflar dengesizdir. Bu nedenle model değerlendirmesinde accuracy tek başına yeterli görülmemiş, özellikle `yes` sınıfının precision, recall ve F1-score değerleri incelenmiştir.
 
-**Veri kaynağı** [UCI Machine Learning Repository — Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank+marketing)
+**Veri kaynağı:** [UCI Machine Learning Repository — Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank+marketing)
 
 ## 🧪 Yöntem
 
@@ -70,14 +76,14 @@ Veri setindeki sınıflar dengesizdir. Bu nedenle model değerlendirmesinde accu
 
 ### 2. Özellik hazırlama
 
-Metin biçimindeki kategorik değişkenler `OneHotEncoder` ile sayısal sütunlara dönüştürüldü. Eğitim ve test verileri, hedef sınıf oranları korunacak biçimde ayrıldı.
+Metin biçimindeki kategorik değişkenler `OneHotEncoder` ile sayısal sütunlara dönüştürüldü. Eğitim ve test verileri hedef sınıf oranları korunarak ayrıldı.
 
 | Küme | Kayıt sayısı |
 |---|---:|
 | Eğitim | 32.950 |
 | Test | 8.238 |
 
-`duration` değişkeni model girdilerinden çıkarıldı. Telefon görüşmesinin süresi görüşme tamamlandıktan sonra bilindiğinden, kampanya öncesi tahmin senaryosunda bu bilgi kullanılamaz.
+`duration` değişkeni model girdilerinden çıkarıldı. Telefon görüşmesinin süresi görüşme tamamlandıktan sonra bilindiğinden, erken tahmin aşamasında kullanılamaz.
 
 ### 3. Modeller
 
@@ -111,9 +117,13 @@ XGBoost için ek ölçütler:
 | ROC-AUC | 0,813 |
 | PR-AUC | 0,486 |
 
-XGBoost accuracy, precision ve F1-score bakımından karar ağacından daha yüksek sonuç verdi. Karar ağacının `yes` recall değeri ise 0,67 ile XGBoost’un 0,66 değerinden biraz yüksektir. Bu sonuçlar, model seçiminde hangi hatanın daha önemli olduğunun dikkate alınması gerektiğini gösterir.
+XGBoost accuracy, precision ve F1-score bakımından karar ağacından daha yüksek sonuç verdi. Karar ağacının `yes` recall değeri 0,67 ile XGBoost’un 0,66 değerinden biraz yüksektir.
 
-XGBoost confusion matrix sonucu, satır sırası gerçek sınıfı ve sütun sırası tahmin edilen sınıfı gösterecek biçimde:
+Veride `no` sınıfı çoğunlukta olduğu için, yalnızca accuracy değerine bakmak yanıltıcı olabilir. Ağırlıklandırılmış XGBoost modelinin `yes` recall değeri, gerçek `yes` müşterilerinin yaklaşık %66’sını yakaladığını gösterir.
+
+### XGBoost confusion matrix
+
+Satırlar gerçek sınıfı, sütunlar modelin tahmin ettiği sınıfı gösterir.
 
 | Gerçek / Tahmin | `no` | `yes` |
 |---|---:|---:|
