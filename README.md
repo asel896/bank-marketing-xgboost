@@ -20,9 +20,9 @@ Veri madenciliği dersi kapsamında geliştirilen bu projede banka kampanyası v
 
 ## 📌 Proje hakkında
 
-Bu projede bir bankanın telefonla yürüttüğü pazarlama kampanyasında müşterilerin vadeli mevduat açıp açmayacağı tahmin edilir.
+Bu projede bir bankanın telefonla yürüttüğü pazarlama kampanyalarında müşterilerin vadeli mevduat açıp açmayacağı tahmin edilir.
 
-Çalışmada veri keşfi, kategorik değişkenlerin dönüştürülmesi, sınıf dengesizliğinin incelenmesi ve sınıflandırma modellerinin değerlendirilmesi yapılmıştır. Ayrıca müşteri bilgilerini seçerek tahmin alınabilen Türkçe ve İngilizce bir web arayüzü hazırlanmıştır.
+Çalışmada veri keşfi, kategorik değişkenlerin dönüştürülmesi, sınıf dengesizliğinin incelenmesi ve sınıflandırma modellerinin değerlendirilmesi yapılmıştır. Ayrıca müşteri bilgileri seçilerek tahmin alınabilen Türkçe ve İngilizce bir web arayüzü hazırlanmıştır.
 
 ## 🖥️ Uygulama arayüzü
 
@@ -90,7 +90,7 @@ Metin biçimindeki kategorik değişkenler `OneHotEncoder` ile sayısal sütunla
 - Karar Ağacı
 - XGBoost
 
-XGBoost modelinde sınıflar arasındaki dengesizliği hesaba katmak için `scale_pos_weight` kullanıldı.
+XGBoost modelinde sınıf dengesizliğini hesaba katmak için `scale_pos_weight` parametresi kullanıldı.
 
 ### 4. Değerlendirme ölçütleri
 
@@ -119,7 +119,7 @@ XGBoost için ek ölçütler:
 
 XGBoost accuracy, precision ve F1-score bakımından karar ağacından daha yüksek sonuç verdi. Karar ağacının `yes` recall değeri 0,67 ile XGBoost’un 0,66 değerinden biraz yüksektir.
 
-Veride `no` sınıfı çoğunlukta olduğu için, yalnızca accuracy değerine bakmak yanıltıcı olabilir. Ağırlıklandırılmış XGBoost modelinin `yes` recall değeri, gerçek `yes` müşterilerinin yaklaşık %66’sını yakaladığını gösterir.
+Veride `no` sınıfı çoğunlukta olduğu için yalnızca accuracy değerine bakmak yanıltıcı olabilir. Ağırlıklandırılmış XGBoost modelinin `yes` recall değeri, gerçek `yes` müşterilerinin yaklaşık %66’sını yakaladığını gösterir.
 
 ### XGBoost confusion matrix
 
@@ -139,3 +139,59 @@ Python 3.12 kullanılması önerilir.
 ```bash
 git clone https://github.com/asel896/bank-marketing-xgboost.git
 cd bank-marketing-xgboost
+```
+
+### Sanal ortam oluştur ve paketleri yükle
+
+Windows PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+### Web arayüzünü çalıştır
+
+```powershell
+python -m streamlit run app.py
+```
+
+İlk çalıştırmada veri seti internetten indirilir ve model hazırlanır.
+
+### Notebook’u aç
+
+```powershell
+jupyter notebook
+```
+
+`bank_marketing_xgboost.ipynb` dosyasını açıp hücreleri sırayla çalıştır.
+
+## 🗂️ Proje yapısı
+
+```text
+bank-marketing-xgboost/
+├── app.py
+├── bank_marketing_xgboost.ipynb
+├── requirements.txt
+├── README.md
+├── .gitignore
+└── images/
+    ├── app-tr.png
+    ├── app-en.png
+    ├── form-tr.png
+    └── form-en.png
+```
+
+## ⚠️ Sınırlılıklar
+
+- Sonuçlar tek bir eğitim-test ayrımına aittir.
+- `yes` sınıfı daha az temsil edildiğinden accuracy tek başına model başarısını açıklamaz.
+- Arayüzdeki olasılık eğitim amaçlı model çıktısıdır.
+- Proje gerçek banka kararlarında kullanılmak üzere tasarlanmamıştır.
+- Modelin bulduğu ilişkiler nedensellik göstermez.
+
+## 📚 Kaynak
+
+Moro, S., Rita, P., & Cortez, P. **Bank Marketing**. UCI Machine Learning Repository.  
+https://doi.org/10.24432/C5K306
